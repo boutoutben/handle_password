@@ -1,0 +1,22 @@
+body {
+    background-color: #0A111E;
+    font-family: Arial, sans-serif;
+}
+
+.custom-title {
+    color: #F4F4F6;
+    font-size: 3rem;
+}
+
+.btn-custom-primary {
+    background-color: #38BDF8;
+    border: solid 3px #1E2F4D;
+    color: #111C30;
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.btn-custom-primary:hover {
+    background-color: #13264A;
+    border-color: #38BDF8;
+    color: #F4F4F6;
+}

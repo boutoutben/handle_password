@@ -3,6 +3,7 @@
 /.env.local
 /.env.local.php
 /.env.*.local
+/
 /config/secrets/*/*.decrypt.private.php
 !/config/secrets/dev/dev.decrypt.private.php
 !/config/secrets/test/test.decrypt.private.php
@@ -20,3 +21,10 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> symfony/webpack-encore-bundle ###
+/node_modules/
+/public/build/
+npm-debug.log
+yarn-error.log
+###< symfony/webpack-encore-bundle ###

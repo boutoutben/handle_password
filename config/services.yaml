@@ -9,6 +9,8 @@
 parameters:
 
 services:
+    Symfony\Component\RateLimiter\RateLimiterFactory $loginLimiter:
+        alias: 'limiter.login'
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.

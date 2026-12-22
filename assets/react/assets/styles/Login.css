@@ -1,0 +1,21 @@
+form {
+    width: fit-content;
+    max-width: 600px;
+}
+
+#three-container {
+    width: 100%;
+    height: 250px;
+}
+
+#three-container canvas {
+    display: block;
+    width: 100%;
+    height: 40%;
+}
+
+@media (max-width: 768px) {
+    #three-container {
+        height: 0;
+    }
+}
