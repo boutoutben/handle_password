@@ -14,8 +14,12 @@ function Login() {
 
     const [form, setForm] = useState({
         email: '',
-        password: ''
+        password: '',
+        emailCode: '',
     });
+    const [loginStage, setLoginStage] = useState('credentials');
+    const [loginError, setLoginError] = useState('');
+    const [submitting, setSubmitting] = useState(false);
 
     useEffect(() => {
 
@@ -120,8 +124,9 @@ function Login() {
 
     }, []);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const submitLogin = async (loginForm) => {
+        setSubmitting(true);
+        setLoginError('');
 
         try {
             const response = await fetch('/api/login', {
@@ -131,32 +136,32 @@ function Login() {
                     'Accept': 'application/json',
                 },
                 credentials: 'include',
-                body: JSON.stringify(form),
+                body: JSON.stringify(loginForm),
             });
 
-            const data = await response.text();
-            console.log('Statut HTTP login :', response.status);
-            console.log('Réponse Symfony login :', data);
-
-            const json = data ? JSON.parse(data) : null;
-            console.log('JSON login :', json);
+            const json = await response.json();
 
             if (!response.ok) {
+                setLoginError(json.message ?? 'Connexion impossible.');
                 return;
             }
 
-            // Vérification immédiate que le cookie de session est accepté et renvoyé
-            const meResponse = await fetch('/api/me', {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' },
-                credentials: 'include',
-            });
+            if (json.requiresEmailCode) {
+                setLoginStage('code');
+                return;
+            }
 
-            const meData = await meResponse.text();
             navigate('/', { replace: true });
-        } catch (error) {
-            console.error('Erreur :', error);
+        } catch {
+            setLoginError('Impossible de joindre le serveur.');
+        } finally {
+            setSubmitting(false);
         }
+    };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        submitLogin(form);
     };
 
 
@@ -219,11 +224,61 @@ function Login() {
                             </div>
                         </div>
 
+                        {loginStage === 'code' && (
+                            <div className="alert alert-info">
+                                Un code à 6 chiffres a été envoyé à l’adresse email de votre compte.
+                                Il expire dans 10 minutes.
+                            </div>
+                        )}
+
+                        {loginStage === 'code' && (
+                            <div className="row mb-3">
+                                <label className="col-sm-4 col-form-label" htmlFor="email-code">
+                                    Code reçu par email :
+                                </label>
+                                <div className="col-sm-8">
+                                    <input
+                                        className="form-control"
+                                        value={form.emailCode}
+                                        type="text"
+                                        inputMode="numeric"
+                                        pattern="[0-9]{6}"
+                                        maxLength="6"
+                                        autoComplete="one-time-code"
+                                        name="emailCode"
+                                        id="email-code"
+                                        placeholder="123456"
+                                        onChange={(e) => setForm({
+                                            ...form,
+                                            emailCode: e.target.value.replace(/\D/g, '').slice(0, 6),
+                                        })}
+                                        required
+                                    />
+                                </div>
+                            </div>
+                        )}
+
+                        {loginError && <p className="text-danger text-center" role="alert">{loginError}</p>}
                     </div>
 
-                    <button className="btn btn-primary d-block mx-auto" type="submit">
-                        Se connecter
-                    </button>
+                    <div className="d-flex justify-content-center gap-3">
+                        <button className="btn btn-primary" type="submit" disabled={submitting}>
+                            {submitting ? 'Vérification...' : loginStage === 'credentials' ? 'Continuer' : 'Valider le code'}
+                        </button>
+                        {loginStage === 'code' && (
+                            <button
+                                className="btn btn-outline-light"
+                                type="button"
+                                disabled={submitting}
+                                onClick={() => {
+                                    setForm({ ...form, emailCode: '' });
+                                    submitLogin({ ...form, emailCode: '' });
+                                }}
+                            >
+                                Renvoyer le code
+                            </button>
+                        )}
+                    </div>
 
                 </form>
             </div>

@@ -20,3 +20,41 @@ body {
     border-color: #38BDF8;
     color: #F4F4F6;
 }
+
+.password-list {
+    max-width: 1100px;
+}
+
+.password-list .table-responsive {
+    background-color: #111C30;
+    border: 1px solid #1E2F4D;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.password-list .table {
+    margin-bottom: 0;
+    --bs-table-bg: #111C30;
+    --bs-table-striped-bg: #13264A;
+    --bs-table-striped-color: #F4F4F6;
+    --bs-table-color: #F4F4F6;
+}
+
+.password-list .table thead th {
+    background-color: #13264A;
+    color: #38BDF8;
+    border-bottom-color: #1E2F4D;
+}
+
+.password-list .table td {
+    border-top-color: #1E2F4D;
+}
+
+.reveal-password-dialog {
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 20px;
+    background-color: #111C30;
+    border: 1px solid #1E2F4D;
+    border-radius: 12px;
+}

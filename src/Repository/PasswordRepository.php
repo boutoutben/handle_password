@@ -6,6 +6,7 @@ use App\Entity\Password;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 class PasswordRepository extends ServiceEntityRepository
 {
@@ -22,7 +23,7 @@ class PasswordRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->andWhere('p.user = :user')
             ->setParameter('user', $user)
-            ->orderBy('p.website_name', 'ASC')
+            ->orderBy('p.webite_name', 'ASC')
             ->getQuery()
             ->getResult();
     }
@@ -30,7 +31,7 @@ class PasswordRepository extends ServiceEntityRepository
     /**
      * Recherche un mot de passe par son identifiant et son utilisateur.
      */
-    public function findOneByIdAndUser(int $id, User $user): ?Password
+    public function findOneByIdAndUser(Uuid $id, User $user): ?Password
     {
         return $this->createQueryBuilder('p')
             ->andWhere('p.password_id = :id')

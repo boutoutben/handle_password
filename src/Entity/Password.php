@@ -18,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
         #[ORM\Column()]
         private ?string $email = null;
 
-        #[ORM\Column()]
+        #[ORM\Column(type: 'text')]
         private ?string $password = null;
 
         #[ORM\Column(nullable:true)]

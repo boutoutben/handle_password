@@ -42,7 +42,7 @@ class CreatePasswordDto
 
         // Mot de passe chiffré
         #[Assert\NotBlank(message: "Le mot de passe chiffré est obligatoire.")]
-        #[Assert\Length(max: 2048)]
+        #[Assert\Length(max: 4096)]
         public string $encryptedPassword
 
     ) {}
